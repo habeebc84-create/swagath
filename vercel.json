@@ -1,4 +1,12 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "framework": "container"
+  "framework": null,
+  "builds": [
+    {
+      "src": "api/site.mjs",
+      "use": "@vercel/node",
+      "config": { "includeFiles": ["server/**", "migrations/**", "public/**"], "helpers": false }
+    }
+  ],
+  "routes": [{ "src": "/(.*)", "dest": "/api/site.mjs" }]
 }
