@@ -71,7 +71,7 @@
   </script>
   <link rel="stylesheet" href="/ambient.css">
 </head>
-<body class="ambient-page">
+<body>
   <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
 
   <header class="header" id="header">
@@ -147,6 +147,7 @@
     <div class="scroll-hint" aria-hidden="true"><i></i></div>
   </section>
 
+  <main class="ambient-content">
   <section id="about" class="section about">
     <div class="container">
       <div class="section-head">
@@ -631,6 +632,8 @@
     </div>
   </section>
 
+  </main>
+
   <footer class="footer">
     <div class="container">
       <div class="footer-grid">
@@ -697,6 +700,7 @@
 
   <script src="/smooth-page.js"></script>
   <script src="/app.js"></script>
+  <script src="/ambient.js" defer></script>
   <script>
     (function () {
       var pop = document.getElementById('habeebPopup');

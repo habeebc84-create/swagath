@@ -1,24 +1,36 @@
-/* A fixed gold pin-light pattern behind the public pages. */
-.ambient-page {
+.ambient-page,
+.ambient-content {
   isolation: isolate;
 }
+.ambient-content {
+  position: relative;
+}
 .ambient-page::before,
-.ambient-page .hero-overlay::before {
+.ambient-content::before {
   content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
   pointer-events: none;
   background-image:
     radial-gradient(circle, rgb(246 203 126 / 38%) 1px, transparent 1.5px),
-    radial-gradient(ellipse at 12% 18%, rgb(172 99 34 / 18%), transparent 52%),
-    radial-gradient(ellipse at 92% 78%, rgb(178 119 51 / 14%), transparent 48%);
-  background-size: 30px 30px, cover, cover;
+    radial-gradient(ellipse at 12% 18%, rgb(172 99 34 / 18%), transparent 52%);
+  background-size: 30px 30px, cover;
 }
-.ambient-page::before {
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-}
-.ambient-page .hero-overlay::before {
-  position: absolute;
-  inset: 0;
-  opacity: 0.65;
+.ambient-page::before { position: fixed; }
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .ambient-content[data-glow]::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    pointer-events: none;
+    width: 300px;
+    height: 300px;
+    left: var(--glow-x);
+    top: var(--glow-y);
+    transform: translate(-50%, -50%);
+    background: radial-gradient(circle, rgb(239 170 73 / 28%), transparent 70%);
+  }
+  .ambient-content { overflow: clip; }
 }
