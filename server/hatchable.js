@@ -4,9 +4,10 @@
 
 import fs from "node:fs";
 import path from "node:path";
-import { query, ROOT } from "./store.js";
+import { query, ROOT, DATA_DIR } from "./store.js";
 
-const STORAGE_DIR = path.join(ROOT, ".data", "storage");
+// Must live next to the db file: ROOT/.data locally, the temp dir on Vercel.
+const STORAGE_DIR = path.join(DATA_DIR, "storage");
 
 export const db = { query };
 

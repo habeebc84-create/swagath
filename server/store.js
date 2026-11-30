@@ -7,6 +7,7 @@
 // project's own migration files so menu/gallery content matches production.
 
 import fs from "node:fs";
+import os from "node:os";
 import path from "node:path";
 import crypto from "node:crypto";
 import { fileURLToPath } from "node:url";
@@ -15,7 +16,13 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 export const ROOT = path.resolve(__dirname, "..");
 export const MIGRATIONS_DIR = path.join(ROOT, "migrations");
 
-const DATA_DIR = path.join(ROOT, ".data");
+// Vercel runs the container from a read-only filesystem and only /tmp is
+// writable, so writing to ROOT/.data there kills the process on boot. Keep the
+// store in .data/ locally and fall back to the temp dir when deployed.
+export const DATA_DIR = process.env.DATA_DIR ||
+  (process.env.VERCEL
+    ? path.join(os.tmpdir(), "swagath-data")
+    : path.join(ROOT, ".data"));
 const DB_FILE = path.join(DATA_DIR, "db.json");
 
 const SCHEMA = {
@@ -40,10 +47,16 @@ const SCHEMA = {
 let tables = null;
 
 function persist() {
-  fs.mkdirSync(DATA_DIR, { recursive: true });
-  const tmp = DB_FILE + ".tmp";
-  fs.writeFileSync(tmp, JSON.stringify(tables, null, 2));
-  fs.renameSync(tmp, DB_FILE);
+  try {
+    fs.mkdirSync(DATA_DIR, { recursive: true });
+    const tmp = DB_FILE + ".tmp";
+    fs.writeFileSync(tmp, JSON.stringify(tables, null, 2));
+    fs.renameSync(tmp, DB_FILE);
+  } catch (err) {
+    /* A read-only filesystem must not take the site down: keep serving from
+       memory and tell the operator once instead of throwing on boot. */
+    console.warn(`Data store is not writable (${DATA_DIR}): ${err.message}`);
+  }
 }
 
 function ensureTables() {
