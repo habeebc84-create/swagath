@@ -1,0 +1,24 @@
+/* A fixed gold pin-light pattern behind the public pages. */
+.ambient-page {
+  isolation: isolate;
+}
+.ambient-page::before,
+.ambient-page .hero-overlay::before {
+  content: "";
+  pointer-events: none;
+  background-image:
+    radial-gradient(circle, rgb(246 203 126 / 38%) 1px, transparent 1.5px),
+    radial-gradient(ellipse at 12% 18%, rgb(172 99 34 / 18%), transparent 52%),
+    radial-gradient(ellipse at 92% 78%, rgb(178 119 51 / 14%), transparent 48%);
+  background-size: 30px 30px, cover, cover;
+}
+.ambient-page::before {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+}
+.ambient-page .hero-overlay::before {
+  position: absolute;
+  inset: 0;
+  opacity: 0.65;
+}
