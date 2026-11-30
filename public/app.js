@@ -494,7 +494,7 @@
     ];
     var index = 0;
     var timer = null;
-    var imgs = [first, second];
+    var visible = first;
 
     function setActive(img, slide) {
       img.alt = slide.alt;
@@ -509,8 +509,7 @@
 
     function show(nextIndex, skipped) {
       index = (nextIndex + SLIDES.length) % SLIDES.length;
-      var incoming = imgs[index % 2];
-      var outgoing = imgs[(index + 1) % 2];
+      var incoming = visible === first ? second : first;
       var slide = SLIDES[index];
       incoming.onerror = function () {
         incoming.onerror = null;
@@ -520,14 +519,11 @@
       incoming.onload = function () {
         incoming.onload = null;
         setActive(incoming, slide);
-        setInactive(outgoing);
+        setInactive(visible);
+        visible = incoming;
       };
       if (incoming.src !== slide.src) incoming.src = slide.src;
-      if (incoming.complete && incoming.naturalWidth > 0) {
-        incoming.onload = null;
-        setActive(incoming, slide);
-        setInactive(outgoing);
-      }
+      if (incoming.complete && incoming.naturalWidth > 0 && incoming.onload) incoming.onload();
     }
 
     function start() {
