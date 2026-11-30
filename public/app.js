@@ -541,14 +541,6 @@
       if (document.hidden) stop(); else start();
     });
 
-    /* Warm the cache for the remaining photos after the first paint. */
-    setTimeout(function () {
-      SLIDES.forEach(function (slide, i) {
-        if (i < 2) return;
-        var pre = new Image();
-        pre.src = slide.src;
-      });
-    }, 1500);
     start();
   })();
 
