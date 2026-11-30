@@ -1,3 +1,4 @@
+import { validToken } from "../../staff-auth.js";
 import { storage } from "hatchable";
 
 export const access = "public";
@@ -7,10 +8,6 @@ const STAFF_USER = process.env.STAFF_USER || "admin";
 const STAFF_PASS = process.env.STAFF_PASSWORD || "Swagath@2026";
 const MAX_BYTES = 4 * 1024 * 1024;
 
-function validToken(req) {
-  const expected = Buffer.from(STAFF_USER + ":" + STAFF_PASS).toString("base64");
-  return (req.headers["x-staff-token"] || "") === expected;
-}
 
 export default async function (req, res) {
   if (!validToken(req)) return res.status(401).json({ error: "Unauthorized" });

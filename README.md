@@ -15,3 +15,7 @@ This folder is a complete Hatchable project. Everything the app needs is in thes
 Hatchable is where AI-built apps go live. Connect the AI you already use and it can build, deploy, and run apps like this one for you.
 
 Built on Hatchable. https://hatchable.com
+
+## Staff access
+
+Set STAFF_PASSWORD to a strong unique secret in the server environment and restart the app. STAFF_USER defaults to admin. Staff access is disabled until a password is configured. Staff sessions expire after eight hours. Rotate any previously used password when upgrading and sign in again.

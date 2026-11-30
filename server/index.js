@@ -134,6 +134,17 @@ async function serveStatic(pathname, req, res) {
     "Last-Modified": stat.mtime.toUTCString(),
     "Cache-Control": "no-cache"
   };
+  const etag = `W/"${stat.size.toString(16)}-${stat.mtimeMs.toString(16)}"`;
+  headers.ETag = etag;
+  const validators = req.headers["if-none-match"];
+  if ((req.method === "GET" || req.method === "HEAD") && validators &&
+      validators.split(",").some((value) => {
+        const tag = value.trim();
+        return tag === "*" || tag.replace(/^W\//, "") === etag.slice(2);
+      })) {
+    res.writeHead(304, { ETag: etag, "Cache-Control": headers["Cache-Control"] }).end();
+    return;
+  }
   if (req.method === "HEAD") {
     res.writeHead(200, headers).end();
     return;
