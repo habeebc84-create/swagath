@@ -1134,7 +1134,9 @@ body::after,
   display: none !important;
 }
 body {
-  background: none !important;
+  /* Keep the dark page canvas: the legal pages (terms / privacy) have no hero
+     image, and clearing the background left them cream-on-white. */
+  background-color: #060403 !important;
   background-image: none !important;
   background-attachment: scroll !important;
 }
