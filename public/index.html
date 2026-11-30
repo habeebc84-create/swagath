@@ -698,8 +698,45 @@
     <button type="button" class="img-preview-nav" id="imgPreviewNext" aria-label="Next image">&rsaquo;</button>
   </div>
 
+  <div class="habeeb-popup" id="habeebPopup" role="dialog" aria-modal="true" aria-labelledby="habeebPopupTitle">
+    <div class="habeeb-popup-backdrop" data-habeeb-close></div>
+    <div class="habeeb-popup-card">
+      <button type="button" class="habeeb-popup-x" id="habeebPopupX" aria-label="Close">&times;</button>
+      <p class="habeeb-popup-label">This Website</p>
+      <h3 id="habeebPopupTitle">Built by C. Habeeb</h3>
+      <p class="habeeb-popup-text">Want a website like this for your business? Message me on WhatsApp.</p>
+      <a class="habeeb-popup-wa" href="https://wa.me/9121618732?text=Hi%20Habeeb%2C%20I%20saw%20the%20Swagath%20website" target="_blank" rel="noopener">WhatsApp 91216 18732</a>
+      <button type="button" class="habeeb-popup-ok" data-habeeb-close>Close</button>
+    </div>
+  </div>
+
   <script src="/smooth-page.js"></script>
   <script src="/app.js"></script>
   <script src="/dots-field.js" defer></script>
+  <script>
+    (function () {
+      var pop = document.getElementById('habeebPopup');
+      if (!pop) return;
+      var x = document.getElementById('habeebPopupX');
+      function openPop() {
+        pop.style.display = '';
+        pop.classList.add('is-open');
+        pop.removeAttribute('aria-hidden');
+      }
+      function closePop() {
+        pop.classList.remove('is-open');
+        pop.style.display = 'none';
+        pop.setAttribute('aria-hidden', 'true');
+      }
+      openPop();
+      if (x) x.addEventListener('click', closePop);
+      pop.querySelectorAll('[data-habeeb-close]').forEach(function (el) {
+        el.addEventListener('click', closePop);
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && pop.classList.contains('is-open')) closePop();
+      });
+    })();
+  </script>
 </body>
 </html>
