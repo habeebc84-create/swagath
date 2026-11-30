@@ -12,12 +12,24 @@
   }
 
   if (toggle && nav) {
+    function setMenuOpen(open) {
+      nav.classList.toggle('open', open);
+      toggle.setAttribute('aria-expanded', String(open));
+    }
     toggle.addEventListener('click', function () {
-      nav.classList.toggle('open');
-      toggle.setAttribute('aria-expanded', nav.classList.contains('open'));
+      setMenuOpen(!nav.classList.contains('open'));
     });
-    nav.querySelectorAll('a').forEach(function (a) {
-      a.addEventListener('click', function () { nav.classList.remove('open'); });
+    nav.querySelectorAll('a').forEach(function (link) {
+      link.addEventListener('click', function () { setMenuOpen(false); });
+    });
+    header.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape' && nav.classList.contains('open')) {
+        setMenuOpen(false);
+        toggle.focus();
+      }
+    });
+    window.matchMedia('(max-width: 720px)').addEventListener('change', function () {
+      setMenuOpen(false);
     });
   }
 
